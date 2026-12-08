@@ -1,0 +1,6 @@
+=== LOG DE MOVIMENTAÇÕES ===
+[CADASTRO] P001 - Lapis qtd=4
+[ENTRADA] P001 qtd=1 saldo=5
+[SAÍDA] P001 qtd=2 saldo=3
+[ENTRADA] P001 qtd=1 saldo=4
+[ENTRADA] P001 qtd=6 saldo=10

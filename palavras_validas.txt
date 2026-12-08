@@ -1,0 +1,10 @@
+caneta
+lapis
+caderno
+borracha
+regua
+mochila
+estojo
+papel
+tinta
+marcador

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestão de Estoque</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; background:#f5f5f5; color:#222; }
+    h1 { color:#0d6efd; }
+    table { width:100%; border-collapse: collapse; background:#fff; margin-bottom: 1rem; }
+    th, td { padding: .5rem; border-bottom:1px solid #ddd; text-align:left; }
+    th { background:#0d6efd; color:#fff; }
+    tr.low { background:#fff3cd; }
+    .btn { padding:.3rem .6rem; border:none; border-radius:4px; cursor:pointer; color:#fff; font-size:.85rem; }
+    .btn-in { background:#198754; } .btn-out { background:#fd7e14; } .btn-del { background:#dc3545; }
+    .form-card { background:#fff; padding:1rem; border-radius:6px; margin-bottom:1rem; }
+    .form-card input { padding:.4rem; margin-right:.3rem; border:1px solid #ccc; border-radius:4px; }
+    .flash { padding:.6rem; border-radius:4px; margin-bottom:1rem; }
+    .flash.ok { background:#d1e7dd; color:#0f5132; }
+    .flash.erro { background:#f8d7da; color:#842029; }
+    .flex { display:flex; gap:.3rem; }
+    small { color:#666; }
+  </style>
+</head>
+<body>
+  <h1>📦 Gestão de Estoque</h1>
+
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+
+  <div class="form-card">
+    <strong>Cadastrar produto</strong><br><br>
+    <form method="post" action="/cadastrar" class="flex">
+      <input name="nome" placeholder="Nome (caneta, lapis...)" required>
+      <input name="quantidade" type="number" min="0" placeholder="Qtd" required style="width:80px">
+      <input name="preco" placeholder="Preço" required style="width:90px">
+      <button class="btn btn-in">Cadastrar</button>
+    </form>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Cód</th><th>Nome</th><th>Qtd</th><th>Preço</th><th>Status</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+      {% for p in produtos %}
+      <tr class="{{ 'low' if p.quantidade < limite else '' }}">
+        <td>{{ p.codigo }}</td>
+        <td>{{ p.nome }}</td>
+        <td>{{ p.quantidade }}</td>
+        <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+        <td>{{ "⚠ Baixo" if p.quantidade < limite else "OK" }}</td>
+        <td>
+          <form method="post" action="/movimentar/E/{{ p.codigo }}" style="display:inline">
+            <input name="qtd" type="number" min="1" placeholder="+ qtd" style="width:60px">
+            <button class="btn btn-in">+</button>
+          </form>
+          <form method="post" action="/movimentar/S/{{ p.codigo }}" style="display:inline">
+            <input name="qtd" type="number" min="1" placeholder="- qtd" style="width:60px">
+            <button class="btn btn-out">−</button>
+          </form>
+          <form method="post" action="/excluir/{{ p.codigo }}" style="display:inline"
+                onsubmit="return confirm('Excluir {{ p.nome }}?')">
+            <button class="btn btn-del">🗑</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6"><em>Nenhum produto cadastrado.</em></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="form-card">
+    <strong>📊 Relatório</strong><br>
+    Total: {{ stats.total }} produtos |
+    Maior qtd: {{ stats.maior }} |
+    Menor qtd: {{ stats.menor }} |
+    Soma: {{ stats.soma }}
+    <br><small>Produtos em falta (qtd &lt; {{ limite }}): {{ faltando|length }}</small>
+  </div>
+</body>
+</html>
