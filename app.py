@@ -7,10 +7,10 @@ ARQ_DICIONARIO = "palavras_validas.txt"
 LIMITE_ESTOQUE_BAIXO = 5
 
 app = Flask(__name__)
-app.secret_key = "troque-esta-chave"  # necessário para mensagens flash
+app.secret_key = "SenhaSegura123"
 
 #Arquivos auxiliares
-def garantir_arquivos():
+def garantir_arquivos(): #Cria os arquivos .txt se não existirem
     if not os.path.exists(ARQ_LOG):
         with open(ARQ_LOG, "w", encoding="utf-8") as f:
             f.write("=== LOG DE MOVIMENTAÇÕES ===\n")
@@ -19,11 +19,11 @@ def garantir_arquivos():
             f.write("caneta\nlapis\ncaderno\nborracha\nregua\n"
                     "mochila\nestojo\npapel\ntinta\nmarcador\n")
 
-def registrar_log(msg):
+def registrar_log(msg): #Acrescenta uma linha no arquivo de log
     with open(ARQ_LOG, "a", encoding="utf-8") as f:
         f.write(msg + "\n")
 
-def ler_dicionario():
+def ler_dicionario(): #Retorna um conjunto de palavras válidas do arquivo de dicionário
     with open(ARQ_DICIONARIO, "r", encoding="utf-8") as f:
         return set(f.read().lower().split())
 
