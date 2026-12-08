@@ -9,7 +9,7 @@ LIMITE_ESTOQUE_BAIXO = 5
 app = Flask(__name__)
 app.secret_key = "troque-esta-chave"  # necessário para mensagens flash
 
-# ---------- Arquivos auxiliares ----------
+#Arquivos auxiliares
 def garantir_arquivos():
     if not os.path.exists(ARQ_LOG):
         with open(ARQ_LOG, "w", encoding="utf-8") as f:
@@ -27,7 +27,7 @@ def ler_dicionario():
     with open(ARQ_DICIONARIO, "r", encoding="utf-8") as f:
         return set(f.read().lower().split())
 
-# ---------- CSV ----------
+#CSV 
 def carregar_estoque():
     produtos = []
     if not os.path.exists(ARQ_ESTOQUE):
@@ -53,7 +53,7 @@ def salvar_estoque(produtos):
         for p in produtos:
             w.writerow(p)
 
-# ---------- Regras de negócio ----------
+#Regras de negócio
 def nome_valido(nome, dicionario):
     if not nome or not nome.strip():
         raise ValueError("O nome não pode ser vazio.")
@@ -69,7 +69,7 @@ def gerar_codigo(produtos):
             if p["codigo"][:1].isupper() and p["codigo"][1:].isdigit()]
     return f"P{(max(nums) + 1 if nums else 1):03d}"
 
-# ---------- Rotas ----------
+#Rotas
 @app.route("/")
 def index():
     produtos = carregar_estoque()
